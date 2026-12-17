@@ -13,14 +13,12 @@ pipeline {
         DOCKER_TAG = 'latest'
     }
 
-    stages {
-
-        stage('Checkout') {
-            steps {
-                git branch: 'main',
-                url: https://github.com/vishruthamv06-oss/HelloDockerApp.git
-            }
-        }
+    stage('Checkout') {
+    steps {
+        git branch: 'main',
+        url: 'https://github.com/vishruthamv06-oss/HelloDockerApp.git'
+    }
+}
 
         stage('Maven Build') {
             steps {
