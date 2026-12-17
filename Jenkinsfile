@@ -18,7 +18,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                url: 'https://github.com/vishruthamv06/HelloDockerApp.git'
+                url: url: 'https://github.com/vishruthamv06-oss/HelloDockerApp.git'
             }
         }
 
