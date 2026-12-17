@@ -13,12 +13,14 @@ pipeline {
         DOCKER_TAG = 'latest'
     }
 
-    stage('Checkout') {
-    steps {
-        git branch: 'main',
-        url: 'https://github.com/vishruthamv06-oss/HelloDockerApp.git'
-    }
-}
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                url: 'https://github.com/vishruthamv06/HelloDockerApp.git'
+            }
+        }
 
         stage('Maven Build') {
             steps {
@@ -55,6 +57,7 @@ pipeline {
         success {
             echo 'Docker Image Successfully Pushed!'
         }
+
         failure {
             echo 'Pipeline Failed!'
         }
